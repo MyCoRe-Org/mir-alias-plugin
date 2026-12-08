@@ -26,9 +26,9 @@ import org.apache.solr.common.SolrDocumentList;
 import org.mycore.access.MCRAccessManager;
 import org.mycore.common.MCRSessionMgr;
 import org.mycore.common.config.MCRConfiguration2;
+import org.mycore.common.content.MCRBaseContent;
 import org.mycore.common.content.MCRContent;
 import org.mycore.common.content.MCRPathContent;
-import org.mycore.datamodel.common.MCRXMLMetadataManager;
 import org.mycore.datamodel.metadata.MCRMetadataManager;
 import org.mycore.datamodel.metadata.MCRObjectID;
 import org.mycore.datamodel.niofs.MCRPath;
@@ -74,7 +74,6 @@ public class MCRAliasContentServlet extends MCRContentServlet {
      */
     private SolrClient solrClient = MCRSolrCoreManager.getMainSolrClient();
 
-    private MCRXMLMetadataManager metadataManager = MCRXMLMetadataManager.getInstance();
     private String aliasFilePattern;
 
 
@@ -421,7 +420,7 @@ public class MCRAliasContentServlet extends MCRContentServlet {
                 return null;
             }
 
-            MCRContent metadataContent = metadataManager.retrieveContent(mcrObjId);
+            MCRContent metadataContent = new MCRBaseContent(MCRMetadataManager.retrieveMCRExpandedObject(mcrObjId));
 
             LOGGER.info("Start to do layout transformation with retreived metadata content");
 
